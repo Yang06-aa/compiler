@@ -1,0 +1,9 @@
+// ===== 测试同时定义多个变量并可初始化 =====
+main(): void {
+    var a: int = 10, b: int = 20, c: int, d: int = 5;
+    c = a + b + d;
+    write a;
+    write b;
+    write c;
+    write d;
+}

@@ -1,0 +1,21 @@
+main()
+{
+    var a: int;
+    var b: int;
+    var c: int;
+    a = 10;
+    b = 20;
+    c = 0;
+
+    if (a < b)
+        c = a + b;
+    else
+        c = a - b;
+    write c;
+
+    while (a > 0) {
+        c = c + a;
+        a = a - 1;
+    }
+    write c;
+}

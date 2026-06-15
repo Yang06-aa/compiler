@@ -1,0 +1,13 @@
+main()
+{
+var a: int;
+var b: int;
+var result: int;
+a = 15;
+b = 3;
+if (a > b)
+    result = a - b;
+else
+    result = b - a;
+write result;
+}

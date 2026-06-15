@@ -1,0 +1,11 @@
+// ===== 测试带返回值函数 =====
+func square(x: int): int {
+    return x * x;
+}
+
+main(): void {
+    var a: int;
+    a = square(6);
+    write a;
+    write square(10);
+}

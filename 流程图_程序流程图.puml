@@ -1,0 +1,87 @@
+@startuml
+' 程序流程图 - 编译系统主程序流程
+skinparam backgroundColor #FEFEFE
+skinparam activity {
+  BackgroundColor #F8F8F8
+  BorderColor #333333
+  FontName 微软雅黑
+}
+
+title 编译系统主程序流程图
+
+start
+:读取源文件;
+:初始化词法分析器 (Lexer);
+
+repeat
+  :跳过空白字符和注释;
+  if (当前字符类型?) then (字母 / 下划线)
+    :扫描标识符 / 关键字;
+    if (折半查找是否为关键字?) then (是)
+      :标记为 KEYWORD;
+    else (否)
+      :标记为 ID;
+    endif
+  elseif (数字) then
+    :扫描无符号整数 (NUM);
+  elseif (符号) then
+    if (是否为双字符运算符?) then (是)
+      :识别 >=, <=, !=, ==;
+    else (否)
+      :识别单字符运算符或界符;
+    endif
+  elseif (文件结束) then
+    :生成 EOF Token;
+  else (非法字符)
+    :报告词法错误\n(行号 + 说明);
+    :跳过该字符;
+  endif
+
+  if (不是EOF?) then (是)
+    :将Token加入列表;
+  endif (否)
+
+repeat while (不是EOF?)
+
+:输出Token流;
+note right
+  关键字折半查找
+  时间复杂度 O(log n)
+end note
+
+if (有词法错误?) then (是)
+  :打印错误信息到stderr;
+else (否)
+endif
+
+:初始化语法分析器 (Parser);
+
+:解析 Program\n(递归下降分析);
+note right
+  为每个非终结符
+  编写解析函数
+end note
+
+:构建抽象语法树 (AST);
+
+if (有语法错误?) then (是)
+  :报告语法错误\n(行号 + 说明);
+else (否)
+endif
+
+:输出AST结点信息\n(深度优先遍历);
+note right
+  每层缩进2空格\n终端结点附加信息
+end note
+
+:输出符号表;
+
+:初始化代码生成器 (CodeGenerator);
+
+:遍历AST生成栈式汇编代码;
+
+:输出汇编代码;
+
+stop
+
+@enduml

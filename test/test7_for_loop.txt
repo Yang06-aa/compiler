@@ -1,0 +1,9 @@
+main()
+{
+    var i: int;
+    var sum: int;
+    sum = 0;
+    for (i in 5)
+        sum = sum + i;
+    write sum;
+}

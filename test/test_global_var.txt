@@ -1,0 +1,13 @@
+// ===== 测试全局变量 =====
+var g: int = 42;
+
+func show(): void {
+    write g;       // 函数内读取全局变量
+    g = g + 1;     // 函数内修改全局变量
+}
+
+main(): void {
+    write g;       // 输出42
+    show();        // 输出42，g变为43
+    write g;       // 输出43
+}

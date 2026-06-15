@@ -1,0 +1,7 @@
+main()
+{
+var x: int;
+x = 10;
+y = 20;
+write y;
+}

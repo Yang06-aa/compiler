@@ -1,0 +1,76 @@
+// ===== 综合测试：全部7项新功能 =====
+// 1. do-while / switch 语句
+// 2. 不同函数的变量名可以相同
+// 3. 带参数函数
+// 4. 带返回值函数
+// 5. 全局变量
+// 6. 同时定义多个变量并可初始化
+// 7. 一维数组
+
+// 全局变量（功能5）
+var g: int = 100;
+var global_arr: int[5];
+
+// 带参数和返回值的函数（功能3、4）
+func add(x: int, y: int): int {
+    var result: int;
+    result = x + y + g;  // 使用全局变量（功能5）
+    return result;
+}
+
+// 不同函数的变量名可以相同（功能2）
+func calc(a: int): int {
+    var result: int;  // 同名变量 result，与add函数不同
+    if (a > 0)
+        result = a * 2;
+    else
+        result = 0;
+    return result;
+}
+
+main(): int {
+    // 同时定义多个变量并可初始化（功能6）
+    var a: int = 10, b: int = 20, c: int, d: int = 5;
+
+    // 一维数组（功能7）
+    var arr: int[4];
+    arr[0] = 1;
+    arr[1] = 2;
+    arr[2] = 3;
+    arr[3] = arr[0] + arr[1] + arr[2];
+    write arr[3];
+
+    // 全局变量（功能5）
+    write g;
+
+    // 带参数函数调用（功能3、4）
+    c = add(a, b);
+    write c;
+
+    // 不同函数同名变量测试（功能2）
+    var result: int;
+    result = calc(d);
+    write result;
+
+    // do-while 语句（功能1）
+    var i: int = 0;
+    do {
+        i = i + 1;
+    } while (i < 3);
+    write i;
+
+    // switch 语句（功能1）
+    var sw: int = 2;
+    switch (sw) {
+        case 1:
+            write 10;
+        case 2:
+            write 20;
+        case 3:
+            write 30;
+        default:
+            write 99;
+    }
+
+    return 0;
+}

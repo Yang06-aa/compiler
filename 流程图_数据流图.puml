@@ -1,0 +1,63 @@
+@startuml
+' 数据流图 - 编译系统数据流
+skinparam backgroundColor #FEFEFE
+skinparam component {
+  BackgroundColor #E8F4FD
+  BorderColor #2E86C1
+  FontName 微软雅黑
+  FontSize 12
+}
+skinparam database {
+  BackgroundColor #D5F5E3
+  BorderColor #27AE60
+  FontName 微软雅黑
+}
+skinparam node {
+  BackgroundColor #FDEBD0
+  BorderColor #E67E22
+  FontName 微软雅黑
+}
+skinparam rectangle {
+  BackgroundColor #F5EEF8
+  BorderColor #8E44AD
+  FontName 微软雅黑
+}
+
+title 编译系统数据流图 (DFD 层次0)
+
+' 外部实体
+rectangle "仓颉语言源程序\n(.txt文件)" as SOURCE #FADBD8
+rectangle "控制台输出\n(标准输出)" as CONSOLE #FADBD8
+rectangle "错误信息\n(标准错误输出)" as ERROR #FADBD8
+
+' 三个主要处理模块
+component "词法分析器\n(Lexer)" as LEXER
+component "语法分析器\n(Parser)" as PARSER
+component "代码生成器\n(CodeGen)" as CODER
+
+' 数据存储
+database "Token流\n(Token序列)" as TOKENS
+database "抽象语法树\n(AST)" as AST
+database "符号表\n(Symbol Table)" as SYMTAB
+database "栈式汇编代码\n(Assembly)" as ASM
+
+' 数据流 - 词法分析
+SOURCE --> LEXER : 字符流(char*)
+LEXER --> TOKENS : 写入Token序列
+LEXER --> ERROR : 词法错误\n(行号+说明)
+LEXER --> CONSOLE : Token流输出
+
+' 数据流 - 语法分析
+TOKENS --> PARSER : 读取Token序列
+PARSER --> AST : 构建AST
+PARSER --> SYMTAB : 填写符号表
+PARSER --> ERROR : 语法错误\n(行号+说明)
+PARSER --> CONSOLE : AST结点信息\n符号表
+
+' 数据流 - 代码生成
+AST --> CODER : 遍历AST
+SYMTAB --> CODER : 读取符号信息
+CODER --> ASM : 生成汇编代码
+CODER --> CONSOLE : 汇编代码输出
+
+@enduml

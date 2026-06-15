@@ -1,0 +1,17 @@
+// ===== 测试不同函数变量名可以相同 =====
+func f1(): void {
+    var result: int;
+    result = 100;
+    write result;
+}
+
+func f2(): void {
+    var result: int;  // 同名变量，与f1不同
+    result = 200;
+    write result;
+}
+
+main(): void {
+    f1();
+    f2();
+}

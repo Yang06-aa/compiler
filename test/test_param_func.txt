@@ -1,0 +1,11 @@
+// ===== 测试带参数函数 =====
+func add(x: int, y: int): void {
+    var z: int;
+    z = x + y;
+    write z;
+}
+
+main(): void {
+    add(10, 20);
+    add(100, 200);
+}
